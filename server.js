@@ -1,15 +1,23 @@
+const mongoose = require("mongoose");
 const app = require("./src/app");
 const predictionService = require(
 "./src/services/prediction.service"
 );
 const PORT = 3002;
 async function iniciar() {
-// Inicializar modelo antes de aceptar peticiones
-await predictionService.initModel();
+// Conectar a MongoDB
+await mongoose.connect("mongodb://localhost:27017/predicciones");
+console.log("Conexión a la base de datos establecida");
 // Arrancar servidor HTTP
 app.listen(PORT, () => {
 console.log(`Servidor en http://localhost:${PORT}`);
 });
+// Cargar el modelo (si falla, /ready devuelve 503)
+try {
+await predictionService.initModel();
+} catch (error) {
+console.error("Error al cargar el modelo:", error);
+}
 }
 iniciar().catch(error => {
 console.error("Error al iniciar el servidor:", error);
