@@ -34,7 +34,7 @@ return MODEL_VERSION;
 function getFeatures() {
 return norm.features;
 }
-// Realizar predicción y guardarla en MongoDB
+// Realizar predicción y guardarla en MongoDB (Create)
 async function predict(features, meta = {}) {
 // Comprobar que el modelo está listo
 if (!ready) {
@@ -92,10 +92,30 @@ timestamp: guardada.timestamp,
 latencyMs
 };
 }
+// Obtener todas las predicciones (Read)
+async function obtenerPredicciones() {
+return await Prediction.find();
+}
+// Obtener una predicción por id (Read)
+async function obtenerPrediccionPorId(id) {
+return await Prediction.findById(id);
+}
+// Actualizar una predicción (Update)
+async function actualizarPrediccion(id, datos) {
+return await Prediction.findByIdAndUpdate(id, datos, { new: true });
+}
+// Eliminar una predicción (Delete)
+async function eliminarPrediccion(id) {
+return await Prediction.findByIdAndDelete(id);
+}
 module.exports = {
 initModel,
 isReady,
 getModelVersion,
 getFeatures,
-predict
+predict,
+obtenerPredicciones,
+obtenerPrediccionPorId,
+actualizarPrediccion,
+eliminarPrediccion
 };
